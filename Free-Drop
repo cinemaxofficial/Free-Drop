@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FreeDrop | Freebies, Deals & Rewards</title>
+  <meta name="description"
+        content="Discover the latest freebies, deals, rewards and special offers with FreeDrop.">
+
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-soft: #12151d;
+      --card: #171b25;
+      --card-hover: #1d2230;
+      --text: #f5f7fb;
+      --muted: #9aa3b2;
+      --accent: #6d5dfc;
+      --accent-2: #9b8cff;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,13,18,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      width: min(1150px, 92%);
+      min-height: 70px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -.7px;
+    }
+
+    .logo span {
+      color: var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 0 70px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: var(--accent);
+      filter: blur(150px);
+      opacity: .16;
+      top: -280px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      width: min(850px, 92%);
+      margin: auto;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid rgba(155,140,255,.28);
+      background: rgba(109,93,252,.1);
+      color: #c9c2ff;
+      border-radius: 100px;
+      font-size: .82rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4.7rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero h1 span {
+      color: var(--accent-2);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 22px auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 21px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: .25s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(109,93,252,.28);
+    }
+
+    .btn-secondary {
+      border-color: var(--border);
+      background: var(--bg-soft);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card);
+    }
+
+    /* STATS */
+    .stats {
+      width: min(1000px, 92%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      box-shadow: var(--shadow);
+      transform: translateY(35px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat {
+      padding: 22px 15px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    /* MAIN */
+    main {
+      width: min(1150px, 92%);
+      margin: auto;
+      padding: 90px 0 70px;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      letter-spacing: -.8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 4px;
+    }
+
+    /* SEARCH */
+    .search-box {
+      width: min(340px, 100%);
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 15px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-box input:focus {
+      border-color: rgba(155,140,255,.65);
+    }
+
+    /* FILTER */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 15px;
+      border-radius: 100px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* OFFER GRID */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: .25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-5px);
+      background: var(--card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .offer-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #202532;
+    }
+
+    .offer-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .offer-category {
+      color: var(--accent-2);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 7px;
+    }
+
+    .offer-title {
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin-bottom: 9px;
+    }
+
+    .offer-description {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .offer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: .75rem;
+      color: #b8f5d0;
+      background: rgba(70,200,130,.08);
+      border: 1px solid rgba(70,200,130,.15);
+      padding: 5px 8px;
+      border-radius: 100px;
+    }
+
+    .view-btn {
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* NO RESULT */
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+    }
+
+    /* HOW IT WORKS */
+    .how {
+      padding-top: 85px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .step {
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 18px;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: rgba(109,93,252,.16);
+      color: var(--accent-2);
+      border-radius: 10px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* EMAIL */
+    .newsletter {
+      margin-top: 80px;
+      padding: 45px 25px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(
+        135deg,
+        rgba(109,93,252,.18),
+        rgba(109,93,252,.04)
+      );
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      margin: 9px auto 20px;
+      max-width: 560px;
+    }
+
+    .email-form {
+      display: flex;
+      max-width: 480px;
+      margin: auto;
+      gap: 9px;
+    }
+
+    .email-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .footer-wrap {
+      width: min(1150px, 92%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,.75);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(500px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #171b25;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: white;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-category {
+      color: var(--accent-2);
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .modal-box h2 {
+      line-height: 1.25;
+      padding-right: 35px;
+      margin-bottom: 12px;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-note {
+      font-size: .78rem;
+      padding: 12px;
+      background: var(--bg-soft);
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-link {
+      width: 100%;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 850px) {
+      .offer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 0 55px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat:last-child {
+        border-bottom: none;
+      }
+
+      .section-top {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .offer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .email-form {
+        flex-direction: column;
+      }
+
+      .email-form .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-wrap">
+      <a href="#" class="logo">Free<span>Drop</span> 🎁</a>
+
+      <div class="nav-links">
+        <a href="#offers">Latest Drops</a>
+        <a href="#how">How It Works</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="badge">🎁 New freebies & deals added regularly</div>
+
+      <h1>Your Daily Drop of <span>Freebies, Deals</span> & Rewards.</h1>
+
+      <p>
+        Discover useful freebies, limited-time deals and special offers
+        in one place. Check the details and grab what interests you.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#offers" class="btn btn-primary">Explore Today's Drops</a>
+        <a href="#how" class="btn btn-secondary">How It Works</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <strong>Daily</strong>
+      <span>Fresh opportunities</span>
+    </div>
+
+    <div class="stat">
+      <strong>100%</strong>
+      <span>Free to browse</span>
+    </div>
+
+    <div class="stat">
+      <strong>Global</strong>
+      <span>Offers may vary by region</span>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- OFFERS -->
+    <section id="offers">
+      <div class="section-top">
+        <div class="section-title">
+          <h2>Latest Drops 🔥</h2>
+          <p>Browse the latest deals, freebies and special opportunities.</p>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search offers..."
+          >
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="freebie">Freebies</button>
+        <button class="filter-btn" data-filter="deal">Deals</button>
+        <button class="filter-btn" data-filter="reward">Rewards</button>
+        <button class="filter-btn" data-filter="app">Apps & Trials</button>
+      </div>
+
+      <div class="offer-grid" id="offerGrid"></div>
+
+      <div class="no-results" id="noResults">
+        No offers found. Try another search or category.
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+      <div class="section-title">
+        <h2>How FreeDrop Works</h2>
+        <p>Simple, transparent and easy to browse.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Browse</h3>
+          <p>Explore the latest freebies, deals and available opportunities.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Check Details</h3>
+          <p>Read the offer information, requirements and availability before continuing.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Visit Offer</h3>
+          <p>Follow the official offer link and complete any requirements if you choose to participate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="newsletter">
+      <h2>Never Miss a Drop 🎁</h2>
+
+      <p>
+        Get updates when new deals, freebies and useful offers are published.
+      </p>
+
+      <form class="email-form" onsubmit="subscribe(event)">
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="Enter your email"
+          required
+        >
+        <button class="btn btn-primary" type="submit">Notify Me</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-wrap">
+      <div>
+        © 2026 FreeDrop. All rights reserved.
+      </div>
+
+      <div class="footer-links">
+        <a href="#" onclick="showNotice('Disclosure')">Disclosure</a>
+        <a href="#" onclick="showNotice('Privacy Policy')">Privacy</a>
+        <a href="#" onclick="showNotice('Terms of Use')">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+
+      <div class="modal-category" id="modalCategory"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDescription"></p>
+
+      <div class="modal-note">
+        Availability, eligibility and requirements may vary by country.
+        Always review the offer details before participating.
+      </div>
+
+      <a
+        href="#"
+        target="_blank"
+        rel="noopener sponsored"
+        class="btn btn-primary modal-link"
+        id="modalLink"
+      >
+        View Offer →
+      </a>
+    </div>
+  </div>
+
+  <script>
+
+    /*
+      ==================================================
+      FREEDROP OFFER LIST
+      ==================================================
+
+      নতুন offer যোগ করতে নিচের offers array-তে
+      একটি নতুন object যোগ করবে।
+
+      IMPORTANT:
+      link: "YOUR_AFFMINE_TRACKING_LINK_HERE"
+
+      সেখানে তোমার approved CPA/Affiliate tracking link বসাবে।
+    */
+
+    const offers = [
+
+      {
+        id: 1,
+        title: "Free Sample Opportunity",
+        category: "freebie",
+        categoryName: "Freebie",
+        description: "Check availability for this sample opportunity in your region.",
+        image: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=900&q=80",
+        link: "https://example.com",
+        tag: "Limited Time"
+      },
+
+      {
+        id: 2,
+        title: "Special Online Deal",
+        category: "deal",
+        categoryName: "Hot Deal",
+        description: "Explore this limited-time deal and review the full terms before participating.",
+        image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80",
+        link: "https://example.com",
+        tag: "Popular"
+      },
+
+      {
+        id: 3,
+        title: "Reward Opportunity",
+        category: "reward",
+        categoryName: "Reward",
+        description: "A promotional opportunity with eligibility requirements that may vary by location.",
+        image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=80",
+        link: "https://example.com",
+        tag: "New"
+      },
+
+      {
+        id: 4,
+        title: "Try a New App Offer",
+        category: "app",
+        categoryName: "Apps & Trials",
+        description: "Review the app offer, eligibility and any requirements before continuing.",
+        image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
+        link: "https://example.com",
+        tag: "Trending"
+      },
+
+      {
+        id: 5,
+        title: "Limited Freebie Drop",
+        category: "freebie",
+        categoryName: "Freebie",
+        description: "A limited promotional freebie. Check the offer page for current availability.",
+        image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=900&q=80",
+        link: "https://example.com",
+        tag: "Limited"
+      },
+
+      {
+        id: 6,
+        title: "Save More Today",
+        category: "deal",
+        categoryName: "Hot Deal",
+        description: "Browse the latest details and see whether this deal is currently available to you.",
+        image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+        link: "https://example.com",
+        tag: "Hot"
+      }
+
+    ];
+
+
+    const offerGrid = document.getElementById("offerGrid");
+    const searchInput = document.getElementById("searchInput");
+    const noResults = document.getElementById("noResults");
+
+    let currentFilter = "all";
+
+
+    function renderOffers() {
+
+      const searchTerm = searchInput.value.toLowerCase().trim();
+
+      const filteredOffers = offers.filter(offer => {
+
+        const matchesCategory =
+          currentFilter === "all" ||
+          offer.category === currentFilter;
+
+        const matchesSearch =
+          offer.title.toLowerCase().includes(searchTerm) ||
+          offer.description.toLowerCase().includes(searchTerm) ||
+          offer.categoryName.toLowerCase().includes(searchTerm);
+
+        return matchesCategory && matchesSearch;
+      });
+
+
+      offerGrid.innerHTML = "";
+
+      if (filteredOffers.length === 0) {
+        noResults.style.display = "block";
+        return;
+      }
+
+      noResults.style.display = "none";
+
+
+      filteredOffers.forEach(offer => {
+
+        const card = document.createElement("article");
+        card.className = "offer-card";
+
+        card.innerHTML = `
+          <img
+            class="offer-image"
+            src="${offer.image}"
+            alt="${offer.title}"
+            loading="lazy"
+          >
+
+          <div class="offer-body">
+
+            <div class="offer-category">
+              ${offer.categoryName}
+            </div>
+
+            <h3 class="offer-title">
+              ${offer.title}
+            </h3>
+
+            <p class="offer-description">
+              ${offer.description}
+            </p>
+
+            <div class="offer-footer">
+              <span class="tag">${offer.tag}</span>
+
+              <button
+                class="view-btn"
+                onclick="openOffer(${offer.id})"
+              >
+                View →
+              </button>
+            </div>
+
+          </div>
+        `;
+
+        offerGrid.appendChild(card);
+
+      });
+
+    }
+
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+
+        renderOffers();
+
+      });
+
+    });
+
+
+    searchInput.addEventListener("input", renderOffers);
+
+
+    function openOffer(id) {
+
+      const offer = offers.find(item => item.id === id);
+
+      if (!offer) return;
+
+      document.getElementById("modalCategory").textContent =
+        offer.categoryName;
+
+      document.getElementById("modalTitle").textContent =
+        offer.title;
+
+      document.getElementById("modalDescription").textContent =
+        offer.description;
+
+      document.getElementById("modalLink").href =
+        offer.link;
+
+      document.getElementById("modal").classList.add("show");
+
+    }
+
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+
+    document.getElementById("modal").addEventListener("click", function(e) {
+
+      if (e.target === this) {
+        closeModal();
+      }
+
+    });
+
+
+    function subscribe(event) {
+
+      event.preventDefault();
+
+      const email = document.getElementById("emailInput").value;
+
+      /*
+        এখন এটি শুধু demo।
+        পরে Email service / Form backend যুক্ত করতে হবে।
+      */
+
+      alert(
+        "Thanks! Email subscription setup will be connected soon."
+      );
+
+      document.getElementById("emailInput").value = "";
+
+    }
+
+
+    function showNotice(title) {
+
+      alert(
+        title +
+        " page will be added before launching the website."
+      );
+
+    }
+
+
+    renderOffers();
+
+  </script>
+
+</body>
+</html>
